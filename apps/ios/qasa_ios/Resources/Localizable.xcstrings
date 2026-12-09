@@ -18569,6 +18569,28 @@
         }
       }
     },
+    "vpn.autoConnectWifiSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Wi-Fi networks you haven't marked as trusted"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على شبكات Wi-Fi التي لم تحددها كموثوقة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لەسەر تۆڕەکانی Wi-Fi کە وەک متمانەپێکراو دیارت نەکردوون"
+          }
+        }
+      }
+    },
     "vpn.autoSelect": {
       "localizations": {
         "en": {
@@ -18609,6 +18631,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "کەمترین سێرڤەری قەرەباڵغ"
+          }
+        }
+      }
+    },
+    "vpn.blocked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet blocked"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنترنت محجوب"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئینتەرنێت ڕاگیراوە"
           }
         }
       }
@@ -19093,6 +19137,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "VPN"
+          }
+        }
+      }
+    },
+    "vpn.trustThisNetwork": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trust this Wi-Fi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوثوق بشبكة Wi-Fi هذه"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متمانە بەم Wi-Fiیە بکە"
+          }
+        }
+      }
+    },
+    "vpn.trustThisNetworkSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't auto-connect on the network you're on"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تتصل تلقائيًا على الشبكة الحالية"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لەسەر ئەم تۆڕە خۆکار پەیوەست مەبە"
+          }
+        }
+      }
+    },
+    "vpn.trustedNetworks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trusted networks"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشبكات الموثوقة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تۆڕە متمانەپێکراوەکان"
+          }
+        }
+      }
+    },
+    "vpn.turnOff": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off VPN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف VPN"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN بکوژێنەرەوە"
           }
         }
       }

@@ -121,8 +121,8 @@ struct HomeHealthCard: View {
     }
 }
 
-/// VPN state as it really is. Premium users can connect from here; the "tunnel coming
-/// soon" note stays until the WireGuard tunnel ships, so Home never overstates protection.
+/// VPN state as it really is (connecting until the node answers, blocked with its reason).
+/// Premium users can connect or turn it off from here.
 struct HomeVPNCard: View {
     let isPremium: Bool
     var onTap: () -> Void
@@ -145,11 +145,7 @@ struct HomeVPNCard: View {
                     Text(L10n.tr("nav.vpn", locale: l))
                         .font(.qasa(16, weight: .semibold))
                         .foregroundColor(theme.textPrimary)
-                    Text(!isPremium
-                         ? L10n.tr("home.vpnPremium", locale: l)
-                         : vpn.connected
-                            ? String(format: L10n.tr("home.vpnOn", locale: l), vpn.city ?? "—")
-                            : L10n.tr("home.vpnOff", locale: l))
+                    Text(statusLine(l))
                         .font(.qasa(13))
                         .foregroundColor(theme.textSecondary)
                 }
@@ -164,11 +160,16 @@ struct HomeVPNCard: View {
                     .disabled(vpn.isBusy)
                 }
             }
-            if isPremium {
-                Text(L10n.tr("vpn.sessionOnly", locale: l))
-                    .font(.qasa(12))
-                    .foregroundColor(theme.textTertiary)
-            }
+        }
+    }
+
+    private func statusLine(_ l: Locale) -> String {
+        guard isPremium else { return L10n.tr("home.vpnPremium", locale: l) }
+        switch vpn.state.phase {
+        case .connected: return String(format: L10n.tr("home.vpnOn", locale: l), vpn.city ?? "—")
+        case .connecting: return L10n.tr("vpn.connecting", locale: l)
+        case .blocked: return vpn.lastError ?? L10n.tr("vpn.blocked", locale: l)
+        case .disconnected: return L10n.tr("home.vpnOff", locale: l)
         }
     }
 }

@@ -1,1 +1,32 @@
-{}
+{
+  "vpn.blocked": {
+    "en": "Internet blocked",
+    "ar": "الإنترنت محجوب",
+    "ckb": "ئینتەرنێت ڕاگیراوە"
+  },
+  "vpn.turnOff": {
+    "en": "Turn off VPN",
+    "ar": "إيقاف VPN",
+    "ckb": "VPN بکوژێنەرەوە"
+  },
+  "vpn.autoConnectWifiSub": {
+    "en": "On Wi-Fi networks you haven't marked as trusted",
+    "ar": "على شبكات Wi-Fi التي لم تحددها كموثوقة",
+    "ckb": "لەسەر تۆڕەکانی Wi-Fi کە وەک متمانەپێکراو دیارت نەکردوون"
+  },
+  "vpn.trustThisNetwork": {
+    "en": "Trust this Wi-Fi",
+    "ar": "الوثوق بشبكة Wi-Fi هذه",
+    "ckb": "متمانە بەم Wi-Fiیە بکە"
+  },
+  "vpn.trustThisNetworkSub": {
+    "en": "Don't auto-connect on the network you're on",
+    "ar": "لا تتصل تلقائيًا على الشبكة الحالية",
+    "ckb": "لەسەر ئەم تۆڕە خۆکار پەیوەست مەبە"
+  },
+  "vpn.trustedNetworks": {
+    "en": "Trusted networks",
+    "ar": "الشبكات الموثوقة",
+    "ckb": "تۆڕە متمانەپێکراوەکان"
+  }
+}

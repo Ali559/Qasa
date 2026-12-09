@@ -18,8 +18,7 @@ enum HomeStatus {
 }
 
 /// Home tab. The big status answers "are my passwords OK?" from the local health report.
-/// It never claims the device is protected by the VPN: the VPN is still an API session
-/// without a tunnel (`vpn.sessionOnly`), so it stays a separate, honest card below.
+/// The VPN has its own card below, which shows the tunnel's real state.
 /// The page wash turns warm when nothing needs attention and cool when something does.
 /// Mirrors Android `HomeScreen`.
 struct HomeView: View {
