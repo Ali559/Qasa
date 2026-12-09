@@ -273,32 +273,3 @@ struct BreachSuffixMatch: Decodable {
     let suffix: String
     let source: String
 }
-
-struct VPNConnectRequest: Encodable {
-    let client_public_key: String?
-}
-
-struct VPNConnectResponse: Decodable {
-    let config: VPNWireGuardConfig?
-    let reused: Bool?
-}
-
-struct VPNWireGuardConfig: Decodable {
-    let session_id: String?
-    let endpoint: String?
-    let assigned_ip: String?
-}
-
-struct VPNStatusResponse: Decodable {
-    let connected: Bool
-    let session_id: String?
-    let node: String?
-    let city: String?
-    let assigned_ip: String?
-    let connected_at: String?
-}
-
-struct VPNDisconnectResponse: Decodable {
-    let disconnected: Bool
-    let session_id: String?
-}
