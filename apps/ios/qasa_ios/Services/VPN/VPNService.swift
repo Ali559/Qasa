@@ -34,9 +34,12 @@ final class VPNService {
     private(set) var trustedSSIDs = VPNSettings.trustedSSIDs
 
     private let manager: VPNManaging
+    /// `POST /v1/vpn/disconnect` with the app's token; faked in tests.
+    private let release: () async -> Void
 
-    init(manager: VPNManaging) {
+    init(manager: VPNManaging, release: (() async -> Void)? = nil) {
         self.manager = manager
+        self.release = release ?? { await VPNAPI(baseURL: QasaConfig.apiBaseURL).disconnect() }
     }
 
     // Read by the dial and the Home card.
@@ -102,8 +105,9 @@ final class VPNService {
         if manager.isActive, let s = await manager.send(VPNTunnelMessage(op: .state)) {
             state = s
         } else {
+            // A blocked tunnel is a running one; stopped means off, whatever the file says.
             var last = VPNSharedState.load()
-            if last.phase != .blocked { last.phase = .disconnected }
+            last.phase = .disconnected
             last.warnNoHandshake = false
             state = last
         }
@@ -152,6 +156,8 @@ final class VPNService {
     /// session), profile removed from iOS Settings so a blocked phone gets its internet back,
     /// key, token copy and choices forgotten.
     func forget() async {
+        // Release while the token copy still exists; the extension's own release would 401.
+        await release()
         if await manager.load() {
             manager.stop()
             await manager.remove()

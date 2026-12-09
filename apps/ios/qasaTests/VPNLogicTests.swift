@@ -100,4 +100,12 @@ struct VPNLogicTests {
         #expect(VPNLogic.blocksOnFailure(killSwitch: false, autoConnect: true))
         #expect(!VPNLogic.blocksOnFailure(killSwitch: false, autoConnect: false))
     }
+
+    @Test func onlySessionEndedAndNoServersAreFinal() {
+        #expect(VPNLogic.isPermanent(.sessionEnded))
+        #expect(VPNLogic.isPermanent(.noServers))
+        // Offline, a 5xx, or a phone not unlocked since boot: retry, don't block for good.
+        #expect(!VPNLogic.isPermanent(.networkError))
+        #expect(!VPNLogic.isPermanent(.notSignedIn))
+    }
 }

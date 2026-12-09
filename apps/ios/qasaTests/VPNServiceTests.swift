@@ -130,6 +130,34 @@ struct VPNServiceTests {
         #expect(VPNKeychain.token == nil)
     }
 
+    @Test func forgetReleasesTheServerSessionWhileTheTokenIsStillThere() async {
+        let fake = FakeVPNManager()
+        fake.installed = true
+        fake.active = true
+        VPNKeychain.token = "t"
+        var tokenAtRelease: String?
+        var releasedBeforeStop = false
+        let vpn = VPNService(manager: fake, release: {
+            tokenAtRelease = VPNKeychain.token
+            releasedBeforeStop = !fake.calls.contains("stop")
+        })
+        await vpn.forget()
+        #expect(tokenAtRelease == "t")
+        #expect(releasedBeforeStop)
+        #expect(VPNKeychain.token == nil)
+    }
+
+    @Test func aStoppedTunnelNeverShowsBlocked() async {
+        let fake = FakeVPNManager()
+        fake.installed = true
+        fake.active = false
+        VPNSharedState(phase: .blocked, lastError: .noServers).save()
+        defer { VPNSharedState().save() }
+        let vpn = VPNService(manager: fake)
+        await vpn.refresh()
+        #expect(vpn.state.phase == .disconnected)
+    }
+
     // Keychain tests live in this serialized suite: the VPN keychain is shared state.
     @Test func signedInUsersGetTheLockedPhoneTokenCopy() {
         VPNKeychain.token = nil
