@@ -35,7 +35,7 @@ final class VPNService {
             let _: VPNConnectResponse = try await QasaAPIClient.shared.request(
                 QasaConfig.vpnConnectURL,
                 method: "POST",
-                body: VPNConnectRequest(client_public_key: nil)
+                body: VPNConnectRequest(client_public_key: VPNKeychain.publicKeyBase64(), node_id: nil)
             )
             await refreshStatus()
         } catch {
@@ -48,7 +48,7 @@ final class VPNService {
         isBusy = true
         defer { isBusy = false }
         do {
-            let _: VPNDisconnectResponse = try await QasaAPIClient.shared.request(
+            _ = try await QasaAPIClient.shared.rawRequest(
                 QasaConfig.vpnDisconnectURL,
                 method: "POST",
                 body: Optional<String>.none

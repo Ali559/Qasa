@@ -124,6 +124,11 @@
 			path = qasa_ios;
 			sourceTree = "<group>";
 		};
+		C30000000000000000000001 /* SharedVPN */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharedVPN;
+			sourceTree = "<group>";
+		};
 		A10000000000000000000001 /* SharedAutofill */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SharedAutofill;
@@ -208,6 +213,7 @@
 			children = (
 				903FFA37301F9A73007AEC54 /* qasa_ios */,
 				A10000000000000000000001 /* SharedAutofill */,
+				C30000000000000000000001 /* SharedVPN */,
 				A10000000000000000000002 /* QasaCredentialProvider */,
 				A10000000000000000000020 /* QasaPaymentNotification */,
 				A10000000000000000000041 /* qasaTests */,
@@ -248,6 +254,7 @@
 			fileSystemSynchronizedGroups = (
 				903FFA37301F9A73007AEC54 /* qasa_ios */,
 				A10000000000000000000001 /* SharedAutofill */,
+				C30000000000000000000001 /* SharedVPN */,
 			);
 			name = qasa;
 			packageProductDependencies = (
