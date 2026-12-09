@@ -6,7 +6,7 @@ todos:
     content: "LAN pairing: shared Rust library in both apps (Argon2id-stretched code, PAKE-style LAN handshake); server only attaches the device; free tier → upgrade"
     status: pending
   - id: vpn-tunnel
-    content: "VPN tunnel: server + node agent done 2026-11-02 (peer sync, required keys, handshake expiry, metering, offline nodes, node picker); still pending: device tunnels (iOS NetworkExtension, Android VpnService), node-side throttling"
+    content: "VPN tunnel: server + node agent done 2026-11-02 (peer sync, required keys, handshake expiry, metering, offline nodes, node picker); device tunnels done (Android VpnService; iOS QasaTunnel extension 2026-12-09, not yet run on a device); still pending: node-side throttling"
     status: pending
   - id: notif-endpoints
     content: "Remote notifications: read / read-all / delete / unread count / paging, audience honoured, broadcasts pushed by the worker, localised pricing notice; server + dashboard (2026-11-01) and both apps (2026-11-02) done"

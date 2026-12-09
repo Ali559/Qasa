@@ -34,7 +34,7 @@ qasa_ios/
   Services/Device/                 # Register + list/unlink devices
   Services/Payments/               # Payment intents + polling
   Services/Breach/                 # Pwned Passwords check (on device); email leak alerts parked
-  Services/VPN/                    # Connect/status/disconnect (API only)
+  Services/VPN/                    # Drives the QasaTunnel extension (NETunnelProviderManager)
   Services/Identity/AppBootstrap.swift
 ```
 
@@ -86,10 +86,9 @@ qasa_ios/
 
 
 
-### VPN (Premium, API state only)
+### VPN (Premium, WireGuard tunnel)
 
-- [x] Connect toggles API session; status shows node/city/assigned IP.
-- [x] Disconnect clears session. No WireGuard tunnel yet.
+- [ ] On a real iPhone against a node (the tunnel can't run in the Simulator): see `apps/ios/TODO.md`.
 
 
 
@@ -103,7 +102,7 @@ qasa_ios/
 
 ## Notes
 
-- VPN WireGuard Network Extension is **out of scope** for this pass.
+- The VPN tunnel (`QasaTunnel`) links wireguard-go: after a fresh clone run `make ios-wg` (needs Go) as well as `make ios-ffi`.
 - Schema changes reset the local SwiftData store in development (see `qasaApp.swift`).
 - License JWT TTL is 30 days; refresh via `POST /v1/license/refresh` on unlock/bootstrap.
 
