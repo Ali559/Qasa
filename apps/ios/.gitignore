@@ -1,2 +1,6 @@
 # Built by `make ios-ffi` from core/qasa-ffi.
 Frameworks/QasaFFI.xcframework/
+
+# Built by `make ios-wg` (wireguard-go for the VPN tunnel).
+Vendor/WireGuardKit/WireGuardKitGo.xcframework/
+Vendor/WireGuardKit/.build/

@@ -14,7 +14,7 @@ DESKTOP := $(ROOT)/apps/desktop
 CORE := $(ROOT)/core
 API_URL ?= http://127.0.0.1:8080
 
-.PHONY: help db api android android-phone env smoke worker dash desktop desktop-build nm-host core-test ios-ffi android-ffi
+.PHONY: help db api android android-phone env smoke worker dash desktop desktop-build nm-host core-test ios-ffi ios-wg android-ffi
 
 help:
 	@echo "Qasa local commands"
@@ -34,6 +34,7 @@ help:
 	@echo "  make extension  Build the browser extension (dist/chrome, dist/firefox)"
 	@echo "  make core-test  Test core/ (vault crypto, golden vectors, sync)"
 	@echo "  make ios-ffi  Build QasaFFI.xcframework + Swift bindings (Wi-Fi sync)"
+	@echo "  make ios-wg   Vendor WireGuardKit + build wireguard-go (iOS VPN; needs Go)"
 	@echo "  make android-ffi  Build libqasa_ffi.so + Kotlin bindings (Wi-Fi sync)"
 	@echo ""
 
@@ -98,6 +99,9 @@ core-test:
 
 ios-ffi:
 	$(CORE)/qasa-ffi/scripts/build-ios.sh
+
+ios-wg:
+	apps/ios/scripts/build-wireguard.sh
 
 android-ffi:
 	$(CORE)/qasa-ffi/scripts/build-android.sh
