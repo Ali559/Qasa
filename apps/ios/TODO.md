@@ -1,5 +1,16 @@
 # iOS: open items
 
+- [ ] **Try the VPN tunnel on a real iPhone against a node (built 2026-12-09).** The packet
+      tunnel can't run in the Simulator and no node exists yet. Check: the first connect shows
+      iOS's "Add VPN configuration" prompt; an IP-check site shows the node's address; the
+      dial goes Connecting → Connected; switching region moves the tunnel; airplane mode on
+      and off with the kill switch on (and what AirDrop / CarPlay do while
+      `includeAllNetworks` is on); auto-connect on a Wi-Fi network, and "Trust this Wi-Fi"
+      stops it; Premium lapsing while connected shows the blocked state with "Turn off VPN";
+      a reboot with the kill switch on reconnects before the first unlock; sign-out removes
+      "Qasa VPN" from Settings > VPN. Also regenerate the provisioning profiles (Network
+      Extensions capability, new `alibarznji.qasa.tunnel` id).
+
 - [ ] **Try 2FA codes and the Premium breach lock by hand.** Built 2026-11-06 with unit
       tests (`qasaTests/TOTPTests.swift`), but never run on a device or simulator by hand:
       the QR scanner, the live code and countdown, copying, AutoFill copying the code, and

@@ -418,8 +418,13 @@ node agent ──(6) POST …/heartbeat {cpu, mem, peers: [handshake, rx, tx]}�
 - **Android** runs the tunnel with wireguard-android's `GoBackend` (`apps/android/.../vpn/`):
   consent dialog on first connect, region picker, data meter, auto-connect on open Wi-Fi,
   and the kill switch through the system's Always-on VPN setting.
-- **Pending** (todo `vpn-tunnel`): the iOS `NetworkExtension` packet tunnel, and node-side
-  rate limiting for throttled peers.
+- **iOS** runs it in the `QasaTunnel` packet tunnel extension (wireguard-go through
+  WireGuardKit, prebuilt by `make ios-wg`). The extension owns the session: it calls the API
+  itself with a locked-phone copy of the license token, so iOS can start it without the app.
+  The kill switch is on-demand plus `includeAllNetworks`; auto-connect is every Wi-Fi except
+  networks the user trusts; a permanent failure while either is on leaves a blocked tunnel
+  instead of a restart loop. Design: `docs/superpowers/specs/2026-12-09-ios-vpn-tunnel-design.md`.
+- **Pending** (todo `vpn-tunnel`): node-side rate limiting for throttled peers.
 
 ### 4.13 Deployment
 
