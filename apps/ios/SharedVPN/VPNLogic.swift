@@ -52,6 +52,21 @@ nonisolated enum VPNLogic {
         return nil
     }
 
+    /// The newest peer handshake in wireguard-go's UAPI dump (`last_handshake_time_sec=`); 0 = never.
+    static func lastHandshake(fromUAPI uapi: String) -> Date? {
+        let newest = uapi.split(separator: "\n")
+            .compactMap { line -> Int? in
+                guard line.hasPrefix("last_handshake_time_sec=") else { return nil }
+                return Int(line.dropFirst("last_handshake_time_sec=".count))
+            }
+            .max() ?? 0
+        return newest > 0 ? Date(timeIntervalSince1970: TimeInterval(newest)) : nil
+    }
+
+    /// On a permanent failure, stopping would let iOS's on-demand rules restart the tunnel in
+    /// a loop; while any rule is on, hold a blocked tunnel instead (owner decision: keep blocking).
+    static func blocksOnFailure(killSwitch: Bool, autoConnect: Bool) -> Bool { killSwitch || autoConnect }
+
     /// Maps a failed connect to what the user is told.
     static func reason(for error: VPNAPIError) -> VPNBlockReason {
         switch error {
