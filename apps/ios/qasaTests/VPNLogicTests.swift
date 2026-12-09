@@ -100,4 +100,25 @@ struct VPNLogicTests {
         let back = try JSONDecoder().decode(VPNSharedState.self, from: JSONEncoder().encode(s))
         #expect(back == s)
     }
+
+    @Test func lastHandshakeIsTheNewestPeerHandshakeInTheUAPIDump() {
+        let uapi = """
+        private_key=aa
+        public_key=bb
+        last_handshake_time_sec=0
+        last_handshake_time_nsec=0
+        public_key=cc
+        last_handshake_time_sec=1800000000
+        last_handshake_time_nsec=5
+        """
+        #expect(VPNLogic.lastHandshake(fromUAPI: uapi) == Date(timeIntervalSince1970: 1_800_000_000))
+        #expect(VPNLogic.lastHandshake(fromUAPI: "last_handshake_time_sec=0\n") == nil)
+        #expect(VPNLogic.lastHandshake(fromUAPI: "") == nil)
+    }
+
+    @Test func permanentFailureBlocksOnlyWhenOnDemandCouldRestartTheTunnel() {
+        #expect(VPNLogic.blocksOnFailure(killSwitch: true, autoConnect: false))
+        #expect(VPNLogic.blocksOnFailure(killSwitch: false, autoConnect: true))
+        #expect(!VPNLogic.blocksOnFailure(killSwitch: false, autoConnect: false))
+    }
 }

@@ -28,6 +28,14 @@ nonisolated struct VPNSharedState: Codable, Equatable, Sendable {
     }
 }
 
+/// App → tunnel message (`NETunnelProviderSession.sendProviderMessage`); answered with
+/// `VPNSharedState` JSON.
+nonisolated struct VPNTunnelMessage: Codable, Sendable {
+    enum Op: String, Codable, Sendable { case state, switchNode = "switch" }
+    var op: Op
+    var nodeId: String? = nil
+}
+
 /// VPN choices both sides read (app group defaults).
 nonisolated enum VPNSettings {
     private static var defaults: UserDefaults { UserDefaults(suiteName: AppGroup.identifier) ?? .standard }

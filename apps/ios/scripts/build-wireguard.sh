@@ -48,10 +48,11 @@ build_slice() { # sdk, clang target, out
 build_slice iphoneos "arm64-apple-ios$MIN_IOS" "$WORK/device"
 build_slice iphonesimulator "arm64-apple-ios$MIN_IOS-simulator" "$WORK/sim"
 
+# Headers in a folder named after the module: Xcode copies every static xcframework's
+# headers into one include/ dir, where a top-level module.modulemap clashes with QasaFFI's.
 HEADERS="$WORK/headers"
-mkdir -p "$HEADERS"
-cp "$SRC/WireGuardKitGo/wireguard.h" "$HEADERS/"
-cp "$SRC/WireGuardKitGo/module.modulemap" "$HEADERS/module.modulemap"
+mkdir -p "$HEADERS/WireGuardKitGo"
+cp "$SRC/WireGuardKitGo/wireguard.h" "$SRC/WireGuardKitGo/module.modulemap" "$HEADERS/WireGuardKitGo/"
 
 OUT="$PKG/WireGuardKitGo.xcframework"
 rm -rf "$OUT"
