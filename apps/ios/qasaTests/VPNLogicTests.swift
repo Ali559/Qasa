@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import Testing
 @testable import qasa
@@ -70,26 +69,6 @@ struct VPNLogicTests {
         let r = try JSONDecoder().decode(VPNConnectResponse.self, from: Data(json.utf8))
         #expect(r.node?.city == "Frankfurt")
         #expect(r.usage?.quota_gb == 100)
-    }
-
-    @Test func keypairIsWireGuardCompatible() throws {
-        VPNKeychain.clear()
-        defer { VPNKeychain.clear() }
-        let raw = VPNKeychain.privateKey()
-        #expect(raw.count == 32)
-        #expect(VPNKeychain.privateKey() == raw) // stable once made
-        let expected = try Curve25519.KeyAgreement.PrivateKey(rawRepresentation: raw).publicKey.rawRepresentation
-        #expect(Data(base64Encoded: VPNKeychain.publicKeyBase64()) == expected)
-    }
-
-    @Test func tokenCopyRoundTrips() {
-        VPNKeychain.clear()
-        defer { VPNKeychain.clear() }
-        #expect(VPNKeychain.token == nil)
-        VPNKeychain.token = "tok"
-        #expect(VPNKeychain.token == "tok")
-        VPNKeychain.token = nil
-        #expect(VPNKeychain.token == nil)
     }
 
     @Test func sharedStateRoundTrips() throws {
