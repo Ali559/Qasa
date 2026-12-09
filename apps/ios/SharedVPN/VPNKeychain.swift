@@ -15,6 +15,13 @@ nonisolated enum VPNKeychain {
         set { write(newValue.map { Data($0.utf8) }, tokenAccount) }
     }
 
+    /// Keeps the copy in step with the app's license token. A nil read (the phone is locked,
+    /// or the app has no token yet) leaves the copy alone; sign-out clears it explicitly.
+    static func adoptToken(_ appToken: String?) {
+        guard let appToken, appToken != token else { return }
+        token = appToken
+    }
+
     static var hasKey: Bool { read(keyAccount)?.count == 32 }
 
     /// 32 raw bytes (Curve25519 / X25519, WireGuard's key format); made on first use.

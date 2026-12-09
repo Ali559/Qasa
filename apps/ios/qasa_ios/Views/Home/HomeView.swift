@@ -98,7 +98,7 @@ struct HomeView: View {
             await NotificationService.shared.refreshUnreadCount()
         }
         .task {
-            if session.isPremium { await VPNService.shared.refreshStatus() }
+            if session.isPremium { await VPNService.shared.refresh() }
         }
     }
 

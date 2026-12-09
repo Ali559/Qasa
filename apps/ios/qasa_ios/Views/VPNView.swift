@@ -28,7 +28,7 @@ struct VPNView: View {
         .background(Theme.chrome.ignoresSafeArea())
         .task {
             if session.isPremium {
-                await vpn.refreshStatus()
+                await vpn.refresh()
             }
         }
     }

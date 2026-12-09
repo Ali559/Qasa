@@ -36,6 +36,8 @@ final class LicenseManager {
     var tierLabel: String { parsed?.tier.capitalized ?? "Free" }
 
     private init() {
+        // Users signed in before the VPN tunnel shipped get the extension's copy here.
+        VPNKeychain.adoptToken(VaultKeychainStore.licenseToken)
         if let token = VaultKeychainStore.licenseToken {
             // Signature-verified. An unverified token is treated as absent, so a forged
             // or expired one cannot grant premium.
@@ -54,13 +56,17 @@ final class LicenseManager {
             return false
         }
         VaultKeychainStore.licenseToken = token
+        VPNKeychain.adoptToken(token)
         parsed = verified
         lastError = nil
         return true
     }
 
+    /// Every sign-out / unlink / erase path comes through here, so the VPN goes with it.
     func clear() {
         VaultKeychainStore.licenseToken = nil
+        VPNKeychain.token = nil
+        Task { await VPNService.shared.forget() }
         parsed = nil
         lastError = nil
         lastRefreshAttempt = nil
