@@ -65,7 +65,7 @@ final class LicenseManager {
     /// Every sign-out / unlink / erase path comes through here, so the VPN goes with it.
     func clear() {
         VaultKeychainStore.licenseToken = nil
-        VPNKeychain.token = nil
+        // forget() releases the server session with the VPN token copy, then clears it.
         Task { await VPNService.shared.forget() }
         parsed = nil
         lastError = nil

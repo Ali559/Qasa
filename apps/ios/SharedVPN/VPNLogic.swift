@@ -19,6 +19,8 @@ nonisolated enum VPNLogic {
     static let monitorInterval: Duration = .seconds(2)
     /// Server check every 30 s.
     static let serverCheckTicks = 15
+    /// How often a blocked tunnel retries after a temporary failure.
+    static let retryInterval: Duration = .seconds(15)
 
     /// The server sends a bare address; tolerate one that already has a prefix.
     static func withPrefix(_ ip: String) -> String { ip.contains("/") ? ip : "\(ip)/32" }
@@ -66,6 +68,11 @@ nonisolated enum VPNLogic {
     /// On a permanent failure, stopping would let iOS's on-demand rules restart the tunnel in
     /// a loop; while any rule is on, hold a blocked tunnel instead (owner decision: keep blocking).
     static func blocksOnFailure(killSwitch: Bool, autoConnect: Bool) -> Bool { killSwitch || autoConnect }
+
+    /// Final failures hold the blocked tunnel until the user acts; the rest retry.
+    static func isPermanent(_ reason: VPNBlockReason) -> Bool {
+        reason == .sessionEnded || reason == .noServers
+    }
 
     /// Maps a failed connect to what the user is told.
     static func reason(for error: VPNAPIError) -> VPNBlockReason {

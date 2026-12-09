@@ -15,6 +15,9 @@ actor TunnelSession {
     private var tunnelUpSince = Date()
     private var reconnectsLeft = VPNLogic.maxAutoReconnects
     private var adapterRunning = false
+    /// Set by `stop()`: work still awaiting (a connect, a retry) must not touch the tunnel after.
+    private var stopped = false
+    private var retry: Task<Void, Never>?
 
     init(adapter: WireGuardAdapter, api: VPNAPI) {
         self.adapter = adapter
@@ -53,8 +56,11 @@ actor TunnelSession {
     /// `release`: the user turned it off or the profile went away, so tell the server.
     /// Transient stops keep the session; the server drops it after 5 minutes without handshakes.
     func stop(release: Bool) async {
+        stopped = true
         monitor?.cancel()
         monitor = nil
+        retry?.cancel()
+        retry = nil
         if adapterRunning {
             await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
                 adapter.stop { _ in done.resume() }
@@ -70,6 +76,7 @@ actor TunnelSession {
 
     private func connect(nodeId: String?) async throws {
         let response = try await api.connect(publicKey: VPNKeychain.publicKeyBase64(), nodeId: nodeId)
+        guard !stopped else { throw CancellationError() }
         guard let cfg = response.config, let tunnel = Self.tunnelConfiguration(cfg) else {
             throw VPNAPIError.decoding
         }
@@ -90,6 +97,7 @@ actor TunnelSession {
 
     /// Starts the adapter, or reconfigures it in place when it already runs.
     private func apply(_ tunnel: TunnelConfiguration) async throws {
+        guard !stopped else { throw CancellationError() }
         let running = adapterRunning
         let error: WireGuardAdapterError? = await withCheckedContinuation { done in
             if running {
@@ -108,6 +116,7 @@ actor TunnelSession {
     // MARK: - Failure
 
     private func fail(_ reason: VPNBlockReason) async throws {
+        guard !stopped else { return }
         guard VPNLogic.blocksOnFailure(killSwitch: VPNSettings.killSwitch, autoConnect: VPNSettings.autoConnect) else {
             state = VPNSharedState(usage: state.usage, lastError: reason)
             state.save()
@@ -122,8 +131,42 @@ actor TunnelSession {
         monitor?.cancel()
         monitor = nil
         try? await apply(Self.blockedConfiguration())
+        guard !stopped else { return }
         state = VPNSharedState(phase: .blocked, usage: state.usage, lastError: reason)
         state.save()
+        // Offline, a 5xx, or a phone not unlocked since boot: keep trying behind the block.
+        if !VPNLogic.isPermanent(reason) { startRetry() }
+    }
+
+    private func startRetry() {
+        guard retry == nil else { return }
+        retry = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: VPNLogic.retryInterval)
+                guard !Task.isCancelled, let self else { return }
+                if await self.retryOnce() { return }
+            }
+        }
+    }
+
+    /// True when the retrying should stop (connected, stopped, or a final failure).
+    private func retryOnce() async -> Bool {
+        guard !stopped, state.phase == .blocked else { return true }
+        guard VPNLogic.startPrecondition(token: VPNKeychain.token, hasKey: true) == nil else { return false }
+        do {
+            try await connect(nodeId: VPNSettings.nodeId)
+            retry = nil
+            return true
+        } catch let error as VPNAPIError {
+            let reason = VPNLogic.reason(for: error)
+            if stopped { return true }
+            state.lastError = reason
+            state.save()
+            if VPNLogic.isPermanent(reason) { retry = nil; return true }
+            return false
+        } catch {
+            return stopped
+        }
     }
 
     // MARK: - Monitor
@@ -147,6 +190,7 @@ actor TunnelSession {
             adapter.getRuntimeConfiguration { done.resume(returning: $0) }
         }
         let handshake = uapi.flatMap(VPNLogic.lastHandshake(fromUAPI:))
+        guard !stopped, state.phase != .blocked else { return }
         let r = VPNLogic.phase(lastHandshake: handshake, tunnelUpSince: tunnelUpSince, now: Date())
         if r.phase == .connected { reconnectsLeft = VPNLogic.maxAutoReconnects }
         if state.phase != r.phase || state.warnNoHandshake != r.warnNoHandshake {
