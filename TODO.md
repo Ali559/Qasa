@@ -314,6 +314,40 @@ one field at a time (Flutter without an autofill group). Rules in
       fills the password in one more tap. The two-screen save and native button text are
       unit tested only; not yet tried in the real Dozarawa app.
 
+## 0c. New features (added 2026-12-31)
+
+Qasa goes free, with no Premium for now. These are free for everyone, in this order.
+Each runs like the phases in section 0.
+
+- [ ] **1. Document expiry reminders.** Notify before a passport, ID card or driving licence
+      expires. The expiry dates are already stored; schedule the reminders on the device, so
+      they work offline and the server never sees a date.
+- [ ] **2. Passkeys.** Create, save and sign in with passkeys. Nothing exists yet.
+- [ ] **3. Emergency access.** A printable recovery sheet or a trusted family member, for
+      someone who forgets their master password. Needs a security design first.
+- [ ] **4. Secure sharing.** Send one item (a Wi-Fi or Netflix password) to someone else,
+      encrypted, without the server being able to read it. Needs a security design first.
+- [ ] **5. Document photos.** Encrypted scans of an ID beside its details. Decide a size limit
+      first: photos make backups and Wi-Fi sync larger.
+
+Small and useful:
+
+- [ ] **6. Password history.** See a login's old passwords, in case a change goes wrong.
+- [ ] **7. Recently deleted.** Restore deleted items for 30 days.
+- [ ] **8. Wi-Fi item with a QR code.** Save a Wi-Fi network; guests scan its code to connect.
+- [ ] **9. Easy-to-remember passwords.** Several random words instead of random characters, in
+      English, Kurdish or Arabic. Needs a word list per language, and a check that sites and
+      keyboards accept the Kurdish and Arabic ones.
+
+Bigger, and good for getting attention:
+
+- [ ] **10. Scan an ID or bank card.** The camera fills in the details, on the device only.
+      Goes with the expiry reminders (1).
+- [ ] **11. Security checkup.** One weekly task, such as "Change these 2 reused passwords",
+      built on the password health screen.
+- [ ] **12. "I've been hacked" guide.** Steps in Kurdish and Arabic for recovering Facebook,
+      Instagram, WhatsApp or Telegram.
+
 ## 1. One shared design spec
 
 - [x] **Spec from iOS** (2026-11-11): `design/tokens.json` holds every color, radius, size,
